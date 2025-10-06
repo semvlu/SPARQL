@@ -1,0 +1,110 @@
+# Tables: 
+#   column: var
+#   cell  : binding
+#   row   : result
+
+# Prologue: decl, for abbreviations, e.g. PREFIX, BASE
+# Projection: spec var that make up clmns
+# Pattern: spec binding that make up cells
+# Modifier: op. on the rows
+
+# Variable: prefix: ?
+
+SELECT ?s ?p ?o ?greet { # Projection (clmns)
+    ?s ?p ?o. # Patterns (cells)
+    bind("Hi" as ?greet)
+}
+LIMIT 10 # Modifier (rows)
+
+
+# Ground term: IRI, ~= literals in compiler
+# e.g. <http://www.example.com/relation/colour>, "red"
+
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+SELECT ?loc {
+    bind("Point(4.2855, 52.345)"^^geo:wktLiteral as ?loc)
+}
+
+"L"^^R: L: literals, R: data type interpreter
+
+
+# IRI abbreviations: PREFIX, BASE
+# Do not forget / or # @ the end
+# a: keyword for rdf:type / http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+# Only use a @predicate position
+
+BASE vocab: <https://triplydb.com/academy/pokemon/vocab/> # Base IRI, less common, use <> for its children
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?pokemon ?color ?cry ?name ?type1Name ?type2Name {
+  ?pokemon a ?class.
+  ?pokemon <colour> ?color. # relative IRI
+  ?pokemon <cry> ?cry.
+  ?pokemon rdfs:label ?name.
+  ?pokemon <type> ?type1.
+  ?pokemon <type> ?type2.
+  ?type1 rdfs:label ?type1Name.
+  ?type2 rdfs:label ?type2Name.
+}
+LIMIT 10
+
+
+# Group pattern abb: ';', ','
+# '.': simple triple
+# ';': predicate list
+# ',': obj list
+# N.B. remember the triple <subj> <predicate> <obj>
+
+PREFIX vocab: <https://triplydb.com/academy/pokemon/vocab/> # base IRI, less common
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?pokemon ?color ?cry ?name ?type1Name ?type2Name {
+  ?pokemon a ?class;
+    vocab:colour ?color;
+    vocab:cry ?cry;
+    rdfs:label ?name;
+    vocab:type ?type1, ?type2.
+  ?type1 rdfs:label ?type1Name, ?type2Name.
+}
+LIMIT 10
+
+# Literal abb
+PREFIX vocab: <https://triplydb.com/academy/pokemon/vocab/>
+PREFIX xsd: <https://www.w3.org/2001/XMLSchema#>
+SELECT ?pokemon {
+    ?pokemon vocab:weight 80. # No need: "80"^^xsd:integer
+}
+LIMIT 10
+
+# Data Type abb: xsd:boolean, integer, decimal, double, string
+
+
+bind(concat("Hi! ", ?name) as ?text)
+bind("2025"^^xsd:gYear as ?widget)
+bind(strdt(concat("202", "5"), xsd:gYear) as ?widget)
+
+# HTML literal
+# strdt(): set string after concat as string data type
+# str(): multimedia
+bind(strdt(concat(
+    "<h1 style='color:", ?colour, "'>", ?name, "</h1>",
+    "<img src='", str(?image), "'>"), 
+    rdf:HTML) as ?widget)
+
+
+
+ASK {
+    ?creator dc:creator "Van Gogh"
+} # return: True/False
+
+DESCRIBE <http://data.europeana.eu/item/90402/RP_P_1984_87>
+
+# Create triples, for data transform/export -> CIDOC-CRM, Linked.art, etc. 
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+CONSTRUCT {
+    ?artist a foaf:Person;
+        foad:name ?name.
+} WHERE {
+    ?painting dc:creator ?artist.
+    ?artist foaf:name ?name.
+}
+# FOAF: Friend of a Friend
+# foaf:Person, name, mbox, knows

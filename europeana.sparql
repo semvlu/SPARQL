@@ -1,0 +1,15 @@
+# https://sparql.europeana.eu/
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX ore: <http://www.openarchives.org/ore/terms/>
+SELECT * {
+  <http://data.europeana.eu/item/2024903/photography_ProvidedCHO_KU_Leuven_9990939540101488> a ?obj.
+}
+
+ASK {
+  ?creator dc:creator "Johannes Vermeer"
+}
+
+SELECT DISTINCT ?DataProvider
+WHERE { ?Aggregation edm:dataProvider ?DataProvider }

@@ -1,0 +1,18 @@
+# https://data.getty.edu/museum/collection/sparql
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+  PREFIX la: <https://linked.art/ns/terms/>
+  PREFIX aat: <http://vocab.getty.edu/aat/>
+  PREFIX getty: <http://data.getty.edu/local/>
+
+SELECT ?object ?label WHERE {
+  VALUES ?object {
+    <https://data.getty.edu/museum/collection/object/2f7174c7-557f-46c2-a12e-d107ab2d8541>
+    <https://data.getty.edu/museum/collection/object/fff279de-f1d8-4c84-90bd-a6aec8e5c020>
+  }
+  ?object rdfs:label ?label .
+}
+
